@@ -1,0 +1,19 @@
+{
+  "name": "lkp-new",
+  "version": "1.0.0",
+  "description": "Minimal Go app with Tailwind CSS",
+  "private": true,
+  "scripts": {
+    "build": "npx @tailwindcss/cli -i ./static/css/input.css -o ./static/css/output.css --minify",
+    "dev": "npx @tailwindcss/cli -i ./static/css/input.css -o ./static/css/output.css --watch"
+  },
+  "keywords": [
+    "go",
+    "tailwindcss"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.3",
+    "tailwindcss": "^4.3.3"
+  }
+}

@@ -1,0 +1,51 @@
+{{ define "landing-placeholder" }}
+  <section class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]">
+    <div class="space-y-8">
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-center gap-3 text-xs font-medium uppercase tracking-[0.24em] text-amber-300">
+          <a href="/" class="transition hover:text-amber-200">Home</a>
+          {{ if .Page.ParentTitle }}
+            <span class="text-stone-500">/</span>
+            <a href="{{ .Page.ParentPath }}" class="transition hover:text-amber-200">{{ .Page.ParentTitle }}</a>
+          {{ end }}
+        </div>
+
+        <h1 class="text-4xl font-semibold tracking-tight text-white sm:text-5xl">{{ .Page.Title }}</h1>
+        <p class="max-w-2xl text-base leading-8 text-stone-300">
+          This page has been created as a modular placeholder and is ready for content.
+        </p>
+      </div>
+
+      <div class="rounded-[2rem] border border-white/10 bg-white/5 p-8 backdrop-blur">
+        <div class="flex min-h-72 items-center justify-center rounded-[1.5rem] border border-dashed border-white/15 bg-stone-950/50 px-6 text-center text-sm uppercase tracking-[0.3em] text-stone-500">
+          Empty Page
+        </div>
+      </div>
+    </div>
+
+    <aside class="space-y-6">
+      <div class="rounded-[2rem] border border-white/10 bg-white/5 p-6 backdrop-blur">
+        <p class="text-sm font-medium uppercase tracking-[0.3em] text-amber-300">Site Sections</p>
+        <div class="mt-5 space-y-5">
+          {{ range .Navigation }}
+            <div class="space-y-2">
+              <a href="{{ .Path }}" class="block text-base font-semibold text-white transition hover:text-amber-200">
+                {{ .Title }}
+              </a>
+              <div class="flex flex-wrap gap-2">
+                {{ range .Items }}
+                  <a
+                    href="{{ .Path }}"
+                    class="rounded-full border border-white/10 px-3 py-1 text-xs text-stone-300 transition hover:border-amber-300/40 hover:text-white"
+                  >
+                    {{ .Title }}
+                  </a>
+                {{ end }}
+              </div>
+            </div>
+          {{ end }}
+        </div>
+      </div>
+    </aside>
+  </section>
+{{ end }}
